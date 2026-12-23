@@ -4,6 +4,15 @@ getter/setterとは、privateにしたフィールドの値を、外から読み
 
 フィールドを private で隠し、決まったメソッドだけを入り口にする考え方をカプセル化と呼ぶ。
 
+booleanでの命名規則
+
+```text
+  フィールド               ゲッター              セッター
+private boolean done;	    isDone()	        setDone(boolean done)
+
+private Boolean archived;	  getArchived()	  setArchived(Boolean archived)
+```
+
 [参考にした記事](https://www.r-jc.jp/news-blog/2669/java-getter-setter%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9%E3%82%AB%E3%83%97%E3%82%BB%E3%83%AB%E5%8C%96%E3%81%A8private/)
 
 ### まずはコンパイルエラーを再現する（privateに直接アクセスする）
@@ -75,3 +84,9 @@ public class Basic {
 
 ```
 publicフィールドと動きは同じですが、値の出入り口がメソッドになったことで、後からチェックや変換を足せるようになります
+
+setterでつまずきやすいのが this. の付け忘れです。
+
+setterでは必ず this.name = name; と書く、と覚えておくのが確実。
+
+getter/setterの名前には、JavaBeansと呼ばれる慣習のルールがあります。多くのライブラリやフレームワークは、この名前を手がかりに「このクラスにはどんな項目（プロパティ）があるか」を判断します。
