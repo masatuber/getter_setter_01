@@ -6,7 +6,7 @@ getter/setterとは、privateにしたフィールドの値を、外から読み
 
 [参考にした記事](https://www.r-jc.jp/news-blog/2669/java-getter-setter%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9%E3%82%AB%E3%83%97%E3%82%BB%E3%83%AB%E5%8C%96%E3%81%A8private/)
 
-まずはコンパイルエラーを再現する（privateに直接アクセスする）
+### まずはコンパイルエラーを再現する（privateに直接アクセスする）
 
 エラーなくすにはpublic に変えることですが、意図しない値も代入可能
 
@@ -29,5 +29,49 @@ public class Direct {
   }
 }
 ```
-
 フィールドがpublicだと、どのクラスのどの行からでも自由に書き換えられるため、「値がおかしい」と気づいたときに原因の行を探す範囲が広くなります。
+
+### ゲッターセッターでのアクセスについて
+
+```java
+package getter_setter;
+
+public class Member {
+  private String name;
+  private int age;
+
+// getterで値を返す
+public String getName() {
+  return name;
+}
+
+// setter で値を受け取ってフィールドに入れる
+public void setName(String name) {
+  this.name = name;
+}
+
+// getterで値を返す
+public int getAge() {
+  return age;
+}
+
+public void setAge(int age) {
+  this.age = age;
+}
+}
+
+package getter_setter;
+
+public class Basic {
+  public static void main(String[] args) {
+
+    Member m = new Member();
+    m.setName("佐藤");
+    m.setAge(30);
+    
+    System.out.println( m.getName() +" " + m.getAge() + "歳");
+  }
+}
+
+```
+publicフィールドと動きは同じですが、値の出入り口がメソッドになったことで、後からチェックや変換を足せるようになります
